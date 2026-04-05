@@ -40,16 +40,24 @@ Route::get('/mahasiswa/{id}', function ($id) {
     ]);
 });
 
-// CREATE
 Route::post('/mahasiswa', function (Request $request) {
+
+    $request->validate([
+        'nama' => 'required|min:3'
+    ]);
+
     return response()->json([
         "message" => "Data berhasil ditambahkan",
         "data" => $request->all()
     ]);
 });
 
-// UPDATE
 Route::put('/mahasiswa/{id}', function (Request $request, $id) {
+
+    $request->validate([
+        'nama' => 'required|min:3'
+    ]);
+
     return response()->json([
         "message" => "Data berhasil diupdate",
         "id" => $id,

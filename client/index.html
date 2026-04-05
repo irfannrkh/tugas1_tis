@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client API</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+<h2>GET Data</h2>
+<button onclick="getData()">Ambil Data</button>
+
+<h2>Tambah Data</h2>
+<input type="text" id="nama" placeholder="Nama">
+<button onclick="addData()">Tambah</button>
+
+<h2>Update Data</h2>
+<input type="number" id="idUpdate" placeholder="ID">
+<input type="text" id="namaUpdate" placeholder="Nama">
+<button onclick="updateData()">Update</button>
+
+<pre id="output"></pre>
+
+<script>
+const API = "http://127.0.0.1:8000/api/mahasiswa";
+
+// GET
+function getData() {
+    axios.get(API)
+    .then(res => {
+        document.getElementById("output").innerText = JSON.stringify(res.data, null, 2);
+    });
+}
+
+// POST
+function addData() {
+    let nama = document.getElementById("nama").value;
+
+    axios.post(API, { nama })
+    .then(res => {
+        alert("Berhasil tambah!");
+    })
+    .catch(err => {
+        alert("Error: " + err.response.data.message);
+    });
+}
+
+// UPDATE
+function updateData() {
+    let id = document.getElementById("idUpdate").value;
+    let nama = document.getElementById("namaUpdate").value;
+
+    axios.put(API + "/" + id, { nama })
+    .then(res => {
+        alert("Berhasil update!");
+    })
+    .catch(err => {
+        alert("Error: " + err.response.data.message);
+    });
+}
+</script>
+
+</body>
+</html>
